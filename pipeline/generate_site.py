@@ -22,6 +22,8 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+import postprocess
+import related
 from university_slugs import slug_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +53,30 @@ GAKUCHIKA_URL = "https://shukatsu.tunakare.jp/download/gakuchika-template?utm_so
 CAREER_URL = "https://career.tunakare.jp/?utm_source=rowingmania&utm_medium=referral&utm_campaign=career"
 BIZ_GUIDE_URL = "https://career.tunakare.jp/biz/guide?utm_source=rowingmania&utm_medium=referral&utm_campaign=biz-guide"
 SHUKATSU_BAND_URL = "https://shukatsu.tunakare.jp/register?utm_source=rowingmania&utm_medium=cta&utm_campaign=shukatsu_band"  # 就活相談の登録（記事末尾・チームページ末尾の帯）
+
+# ---- 関連記事（pipeline/related.py）のサイト固有設定
+# 日付つきの速報記事（結果まとめ等）は無いため news_re は指定しない。
+# 年度・種目ページ向けの語（related.KIND_TERMS に無い種別）
+RELATED_KIND_TERMS = {
+    "year": ["インカレ", "観戦", "日程", "会場", "見どころ", "タイム", "強豪", "ランキング"],
+    "event": ["種目", "ルール", "艇種", "エイト", "スカル", "スイープ", "優勝", "ランキング", "用語"],
+}
+# ページ種別ごとの定番ガイド。(slug, "MM-DD", "MM-DD") は期間内だけ先頭に出す季節もの。
+# 存在しないslug・比較中ページ（pipeline/holdout.json）は自動で無視される。
+RELATED_PINS = {
+    "year": [("incare-boat-kengaku-guide", "07-15", "09-10"),
+             ("shinjin-senshuken-boat-kengaku-guide", "10-01", "10-31"),
+             ("zennihon-rowing-senshuken-kengaku-guide", "04-20", "06-10"),
+             ("soukei-regatta-kengaku-guide", "03-15", "04-30"),
+             "incare-boat-yusho-ranking", "daigaku-boat-2000m-time-meyasu",
+             "daigaku-boat-bu-kyougoko-chikubetsu", "incare-boat-kengaku-guide"],
+    "event": ["boat-kyougi-rule-kaisetsu", "scull-sweep-chigai-daigaku-boat",
+              "daigaku-boat-bu-yougoshu", "incare-boat-yusho-ranking"],
+    "team": ["boat-bukatsu-mikeiken-nyubu", "boat-bukatsu-daigaku-erabikata",
+             "boat-bukatsu-shukatsu-gakuchika", "boat-bukatsu-ob-shinro"],
+}
+related.configure(holdout_file=ROOT / "pipeline" / "holdout.json", pins=RELATED_PINS,
+                  kind_terms=RELATED_KIND_TERMS, skip_categories=("大学の軌跡",))
 
 # ---- お問い合わせ（中立リレーAPI経由・運営元秘匿。メディアSNS統合要件定義_2026-08 §3-1）
 CONTACT_MEDIA_KEY = "rowing"
@@ -646,6 +672,18 @@ def shukatsu_cta_band(position="shukatsu_cta_band"):
             'onclick="window.gtag&&gtag(\'event\',\'cv_shukatsu_click\')">無料で就活相談を始める →</a></section>')
 
 
+def related_block(kind, label, articles, R, page_html, *, scope=(), terms=()):
+    """データページ末尾の「関連する読みもの」。ページにすでにある記事リンクは重複させない。"""
+    picks = related.for_data_page(kind, label, articles, 4, scope=scope, terms=terms,
+                                  exclude=related.linked_slugs(page_html))
+    if not picks:
+        return ""
+    cards = "".join(article_card(a, R) for a in picks)
+    return ('<section class="related-reads"><h2>関連する読みもの</h2>'
+            f'<div class="digest">{cards}</div>'
+            f'<p class="more"><a href="{R}articles/index.html">読みもの一覧へ →</a></p></section>')
+
+
 def build_articles(articles, meta):
     if not articles:
         return
@@ -661,8 +699,8 @@ def build_articles(articles, meta):
     rel = "../../"
     glossary_terms = load_glossary_terms()
     for a in articles:
-        others = [x for x in articles if x["slug"] != a["slug"]][:3]
-        related = "".join(
+        others = related.pick(a, articles, n=6)
+        related_html = "".join(
             f'<li><a href="../{x["slug"]}/index.html">{escape(x["title"])}</a></li>'
             for x in others)
         body = (f'<p class="breadcrumb"><a href="{rel}index.html">トップ</a> › '
@@ -680,11 +718,14 @@ def build_articles(articles, meta):
             body += TERM_TIP_SCRIPT
         body += build_article_cta_band(a)
         body += shukatsu_cta_band()
-        body += f'<section><h2>あわせて読む</h2><ul>{related}</ul></section>'
+        body += f'<section><h2>あわせて読む</h2><ul>{related_html}</ul></section>'
+        jsonld = postprocess.article_jsonld(
+            a, site_name=SITE_NAME, site_url=SITE_BASE, canonical=f'{SITE_BASE}articles/{a["slug"]}/',
+            image=f"{SITE_BASE}assets/ogp.png" if (ASSETS / "ogp.png").exists() else None)
         write_page(f"articles/{a['slug']}",
                    page(rel, f'{a["title"]} | {SITE_NAME}', body, meta,
                         path=f'articles/{a["slug"]}/', desc=a["description"], og_type="article",
-                        sticky=sticky_bar()))
+                        extra_head=jsonld + "\n", sticky=sticky_bar()))
 
 
 # ---------------------------------------------------------------- contact
@@ -905,7 +946,7 @@ def build_years_index(years, meta):
                              path="years/", desc="全日本大学ローイング選手権の年度別結果一覧。"))
 
 
-def build_year_page(y, prev_y, next_y, universities, meta):
+def build_year_page(y, prev_y, next_y, universities, articles, meta):
     rel = "../../"
     year = y["year"]
     total_races = sum(len(ev["races"]) for ev in y["events"].values())
@@ -968,6 +1009,7 @@ def build_year_page(y, prev_y, next_y, universities, meta):
                  f'<tbody>{race_rows}</tbody></table></div>')
     body += '</section>'
 
+    body += related_block("year", "", articles, rel, body)
     body += contact_cta(rel, "match")
     write_page(f"years/{year}",
                page(rel, f'{year}年度 全日本大学ローイング選手権 結果 | {SITE_NAME}', body, meta,
@@ -996,7 +1038,7 @@ def build_events_index(events, meta):
                               path="events/", desc="全日本大学ローイング選手権の実施種目一覧。"))
 
 
-def build_event_page(code, ev, universities, meta):
+def build_event_page(code, ev, universities, articles, meta):
     rel = "../../"
     years_sorted = sorted(ev["years"].keys(), reverse=True)
     body = f'<h1>{escape(ev["name"])}</h1>'
@@ -1036,6 +1078,11 @@ def build_event_page(code, ev, universities, meta):
                  '<div class="tbl"><table><thead><tr><th>#</th><th>大学</th><th>優勝回数</th></tr></thead>'
                  f'<tbody>{rows}</tbody></table></div></section>')
 
+    gender = "男子" if code.startswith("m") else "女子"
+    other = "女子" if gender == "男子" else "男子"
+    boat = re.sub(r"^(男子|女子)", "", ev["name"])
+    terms = [boat, "スカル" if "x" in code else "スイープ"]
+    body += related_block("event", "", articles, rel, body, scope=[(gender, [other])], terms=terms)
     body += contact_cta(rel, "standings")
     write_page(f"events/{code}",
                page(rel, f'{ev["name"]} 歴代優勝校 | {SITE_NAME}', body, meta,
@@ -1109,7 +1156,7 @@ def build_support_block():
     return f'<section class="sponsor"><h2>この部を応援する</h2>{lanes_html}</section>'
 
 
-def build_university_page(u, meta):
+def build_university_page(u, articles, meta):
     rel = "../../"
     name = u["name"]
     body = (f'<p class="breadcrumb"><a href="{rel}index.html">トップ</a> › '
@@ -1142,6 +1189,7 @@ def build_university_page(u, meta):
              f'<tbody>{rows}</tbody></table></div>'
              '<p class="note">※「決勝結果」は決勝（A〜D）に進出した場合の着順・タイムです。決勝未進出の種目は到達ラウンドのみ表示しています。</p></section>')
 
+    body += related_block("team", name, articles, rel, body)
     body += contact_cta(rel, "team")
     body += contact_feature_cta(rel)
     body += build_support_block()
@@ -1368,6 +1416,7 @@ table.detail td { white-space:normal; }
   background:var(--navy); border-radius:12px; padding:1.1rem 1.3rem; margin-top:1.6rem; }
 .shukatsu-cta-band-text { margin:0; font-size:.85rem; flex:1 1 220px; color:#fff; }
 .pr-tag-light { background:var(--accent); color:var(--navy); }
+.related-reads .digest-card h3 { font-size:.9rem; }
 .support-section { margin-top:2.4em; }
 
 /* C: スマホ専用の画面下固定バー（768px未満のみ表示。page()のsticky引数から差し込む） */
@@ -1481,18 +1530,21 @@ def main():
     for i, y in enumerate(years):
         prev_y = year_list[i + 1] if i + 1 < len(year_list) else None  # 1年前
         next_y = year_list[i - 1] if i > 0 else None                  # 1年後
-        build_year_page(y, prev_y, next_y, universities, global_meta)
+        build_year_page(y, prev_y, next_y, universities, articles, global_meta)
     build_events_index(events, global_meta)
     for code in EVENT_ORDER:
         if code in events:
-            build_event_page(code, events[code], universities, global_meta)
+            build_event_page(code, events[code], universities, articles, global_meta)
     build_universities_index(universities, global_meta)
     for u in universities.values():
-        build_university_page(u, global_meta)
+        build_university_page(u, articles, global_meta)
     build_articles(articles, global_meta)
     build_contact(global_meta)
     build_dashboard(years, events, universities, global_meta)
     write_sitemap_and_robots()
+    postprocess.run(SITE, site_base=SITE_BASE)
+    if articles:
+        print(related.report(articles))
 
     print(f"OK: {len(_sitemap_paths)} pages "
           f"({len(years)} years, {len(events)} events, {len(universities)} universities) in {SITE}")
