@@ -639,6 +639,11 @@ CTA_DEFS = {
 }
 
 
+# 部員（選手・マネージャー・スタッフ）が読む記事の分類。cta: sponsor の記事でも、
+# 応援者向けの帯ではなく学生向けのガクチカ資料の帯を出す（frontmatter は変えず分類で決める）。
+PLAYER_CATEGORIES = frozenset({"ポジション", "怪我予防", "栄養", "練習", "練習・用具", "道具"})
+
+
 # cta: の値から計測の position（cta_band_<種類>）に使う種類名への対応。値が違うものだけ書く。
 _CTA_BAND_KINDS = {"shukatsu": "gakuchika"}
 
@@ -653,9 +658,17 @@ def build_article_cta_band(a):
     2026-09-09決定: sponsor記事の副帯は学生向け就活相談（cv_shukatsu_click）ではなく、
     プラットフォーム（協賛）または取材の導線のみにする。副帯を「取材してほしい部活を
     募集中」（MEDIA_PR_CONTACT_URL / cv_media_pr_click）に置き換えた。
+    分類が PLAYER_CATEGORIES（部員が読む記事）の cta: sponsor は、協賛の帯の代わりにガクチカ資料の帯を出す。
     計測の position は「cta_band_<種類>」で帯ごとに分ける。
     """
     cta = (a.get("cta") or "none").strip()
+    if cta == "sponsor" and a.get("category") in PLAYER_CATEGORIES:
+        d = CTA_DEFS["shukatsu"]
+        return (f'<section class="article-cta"><h2>{escape(d["heading"])}</h2>'
+                f'{cta_lane(d["url"], d["label"], d["event"], position="cta_band_gakuchika_player")}</section>'
+                '<section class="article-cta cta-band-sub"><h2>取材してほしい部活を募集中</h2>'
+                f'{cta_lane(MEDIA_PR_CONTACT_URL, "取材してほしい部活を募集中 →", "cv_media_pr_click", "cta cta-sub", position="cta_band_media")}'
+                '</section>')
     if cta == "sponsor":
         return ('<section class="article-cta"><h2>この部活・競技を応援したい方へ</h2>'
                 f'{cta_lane(SPONSOR_CTA_URL, "ツナカレで協賛募集中の部活を探す →", "cv_sponsor_click", position="cta_band_sponsor")}'
