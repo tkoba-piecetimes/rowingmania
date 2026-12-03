@@ -1446,7 +1446,7 @@ table.detail td { white-space:normal; }
 .pr-badge { display:inline-block; background:#f2c94c; color:#4a3800; font-size:.65rem;
   font-weight:800; letter-spacing:.03em; padding:.12em .45em; border-radius:4px;
   margin-right:.45em; vertical-align:middle; }
-.cta-sub { background:var(--navy-2); }
+.cta-sub { background:var(--navy-2); color:#fff; }
 .cta-sub:hover { background:var(--navy); }
 .cta-text { display:inline-block; background:none; color:var(--sub); font-weight:600;
   font-size:.8rem; padding:0; }
