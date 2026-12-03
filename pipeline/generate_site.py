@@ -639,6 +639,10 @@ CTA_DEFS = {
 }
 
 
+# cta: の値から計測の position（cta_band_<種類>）に使う種類名への対応。値が違うものだけ書く。
+_CTA_BAND_KINDS = {"shukatsu": "gakuchika"}
+
+
 def build_article_cta_band(a):
     """D3: 記事CTA帯。sponsorは全記事共通で協賛検索トップへの汎用導線を表示する
 
@@ -649,21 +653,22 @@ def build_article_cta_band(a):
     2026-09-09決定: sponsor記事の副帯は学生向け就活相談（cv_shukatsu_click）ではなく、
     プラットフォーム（協賛）または取材の導線のみにする。副帯を「取材してほしい部活を
     募集中」（MEDIA_PR_CONTACT_URL / cv_media_pr_click）に置き換えた。
+    計測の position は「cta_band_<種類>」で帯ごとに分ける。
     """
     cta = (a.get("cta") or "none").strip()
     if cta == "sponsor":
         return ('<section class="article-cta"><h2>この部活・競技を応援したい方へ</h2>'
-                f'{cta_lane(SPONSOR_CTA_URL, "ツナカレで協賛募集中の部活を探す →", "cv_sponsor_click", position="cta_band")}'
-                f'<p class="note" data-cta="cv_sponsor_click" data-position="cta_band">'
-                f'{tunakare_cta(SPONSOR_LP02_URL, "法人・企業の方はこちら（協賛のご相談） →", "cv_sponsor_click", "cta-text", "cta_band")}</p>'
+                f'{cta_lane(SPONSOR_CTA_URL, "ツナカレで協賛募集中の部活を探す →", "cv_sponsor_click", position="cta_band_sponsor")}'
+                f'<p class="note" data-cta="cv_sponsor_click" data-position="cta_band_sponsor_company">'
+                f'{tunakare_cta(SPONSOR_LP02_URL, "法人・企業の方はこちら（協賛のご相談） →", "cv_sponsor_click", "cta-text", "cta_band_sponsor_company")}</p>'
                 '</section>'
                 '<section class="article-cta cta-band-sub"><h2>取材してほしい部活を募集中</h2>'
-                f'{cta_lane(MEDIA_PR_CONTACT_URL, "取材してほしい部活を募集中 →", "cv_media_pr_click", "cta cta-sub", position="cta_band")}'
+                f'{cta_lane(MEDIA_PR_CONTACT_URL, "取材してほしい部活を募集中 →", "cv_media_pr_click", "cta cta-sub", position="cta_band_media")}'
                 '</section>')
     if cta in CTA_DEFS:
         d = CTA_DEFS[cta]
         return (f'<section class="article-cta"><h2>{escape(d["heading"])}</h2>'
-                f'{cta_lane(d["url"], d["label"], d["event"], position="cta_band")}</section>')
+                f'{cta_lane(d["url"], d["label"], d["event"], position=f"cta_band_{_CTA_BAND_KINDS.get(cta, cta)}")}</section>')
     return ""
 
 
@@ -876,13 +881,13 @@ def build_support_section():
     cards = (
         '<div class="digest-card"><h3>応援する</h3>'
         '<p class="note">気になる大学の部活をチェックして、協賛募集の内容を見てみる。</p>'
-        f'<p>{tunakare_cta(SPONSOR_CTA_URL, "応援できる部活を探す →", "cv_sponsor_click", position="support_card")}</p></div>'
+        f'<p>{tunakare_cta(SPONSOR_CTA_URL, "応援できる部活を探す →", "cv_sponsor_click", position="support_card_sponsor")}</p></div>'
         '<div class="digest-card"><h3>無料で掲載</h3>'
         '<p class="note">部活の運営者の方へ。遠征費・運営資金のための協賛募集を無料で掲載できます。</p>'
-        f'<p>{tunakare_cta(LISTING_LP_URL, "協賛募集を掲載する →", "cv_listing_click", position="support_card")}</p></div>'
+        f'<p>{tunakare_cta(LISTING_LP_URL, "協賛募集を掲載する →", "cv_listing_click", position="support_card_listing")}</p></div>'
         '<div class="digest-card"><h3>取材募集</h3>'
         '<p class="note">取材してほしい部活・大会がある方はこちらから。</p>'
-        f'<p>{tunakare_cta(MEDIA_PR_CONTACT_URL, "取材を依頼する →", "cv_media_pr_click", position="support_card")}</p></div>'
+        f'<p>{tunakare_cta(MEDIA_PR_CONTACT_URL, "取材を依頼する →", "cv_media_pr_click", position="support_card_media")}</p></div>'
     )
     return (f'<section class="support-section"><h2>{SITE_NAME}を通じて部活を応援する</h2>'
             f'<div class="digest">{cards}</div></section>')
@@ -1166,21 +1171,21 @@ def build_support_block():
     企業向け資料DL・協賛・掲載・取材の導線は現状維持。
     """
     lanes_html = (
-        cta_lane(SPONSOR_CTA_URL, "この部活・競技を応援したい方へ：ツナカレで協賛募集中の部活を探す →", "cv_sponsor_click")
+        cta_lane(SPONSOR_CTA_URL, "この部活・競技を応援したい方へ：ツナカレで協賛募集中の部活を探す →", "cv_sponsor_click", position="sponsor_block_sponsor")
         + cta_lane(
             GAKUCHIKA_URL, f"{SPORT_NAME}部のガクチカ、書き方テンプレ＆例文集（無料PDF）を受け取る →",
-            "cv_gakuchika_click")
+            "cv_gakuchika_click", position="sponsor_block_gakuchika")
         + cta_lane(
             SHUKATSU_URL, "この部の学生の方へ: 部活と両立できる就活相談（無料・メールで回答） →",
-            "cv_shukatsu_click", "cta cta-sub")
+            "cv_shukatsu_click", "cta cta-sub", position="sponsor_block_shukatsu")
         + cta_lane(
             BIZ_GUIDE_URL, "体育会学生の採用を検討中の企業の方へ: 体育会学生採用ガイド2026（無料資料） →",
-            "cv_guide_click", "cta cta-sub")
+            "cv_guide_click", "cta cta-sub", position="sponsor_block_guide")
         + cta_lane(
             LISTING_LP_URL, "この部の関係者の方へ：協賛募集を無料で掲載 →",
-            "cv_listing_click", "cta cta-sub")
+            "cv_listing_click", "cta cta-sub", position="sponsor_block_listing")
         + cta_lane(
-            MEDIA_PR_CONTACT_URL, "取材してほしい部活を募集中 →", "cv_media_pr_click", "cta cta-sub")
+            MEDIA_PR_CONTACT_URL, "取材してほしい部活を募集中 →", "cv_media_pr_click", "cta cta-sub", position="sponsor_block_media")
     )
     return f'<section class="sponsor"><h2>この部を応援する</h2>{lanes_html}</section>'
 
