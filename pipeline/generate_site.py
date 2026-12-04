@@ -22,6 +22,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+import lastmod
 import postprocess
 import related
 from university_slugs import slug_for
@@ -1293,11 +1294,22 @@ def build_dashboard(years, events, universities, meta):
 
 # ---------------------------------------------------------------- misc output
 
-def write_sitemap_and_robots():
-    today = date.today().isoformat()
+def write_sitemap_and_robots(articles=(), initial_dates=None):
+    """sitemap.xml を書く。lastmod は、ページの中身が変わった日（pipeline/lastmod.py の記録で決める）。"""
+    paths = list(dict.fromkeys(_sitemap_paths))
+    today = related.today_jst()
+    fixed = {}
+    for a in articles:
+        d = lastmod.article_date(a, today)
+        if d:
+            fixed[f'articles/{a["slug"]}/'] = d
+    dates, stats = lastmod.resolve_with_stats(
+        SITE, paths, state_path=DATA / "lastmod.json", today=today, fixed_dates=fixed,
+        initial_dates=initial_dates, baseline_url=SITE_BASE + "lastmod.json")
+    print(lastmod.summary_line(stats))
     urls = "".join(
-        f"<url><loc>{SITE_BASE}{p}</loc><lastmod>{today}</lastmod></url>"
-        for p in _sitemap_paths)
+        f"<url><loc>{SITE_BASE}{p}</loc><lastmod>{dates[p]}</lastmod></url>"
+        for p in paths)
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -1546,6 +1558,7 @@ tr[id^="term-"]:target { background:var(--accent-soft); }
 
 
 def main():
+    initial_dates = lastmod.read_sitemap_dates(SITE / "sitemap.xml", SITE_BASE)
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
@@ -1590,8 +1603,8 @@ def main():
     build_articles(articles, global_meta)
     build_contact(global_meta)
     build_dashboard(years, events, universities, global_meta)
-    write_sitemap_and_robots()
     postprocess.run(SITE, site_base=SITE_BASE)
+    write_sitemap_and_robots(articles, initial_dates)
     if articles:
         print(related.report(articles))
 
