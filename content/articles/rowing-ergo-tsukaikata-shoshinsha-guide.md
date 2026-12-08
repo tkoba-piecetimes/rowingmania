@@ -1,6 +1,6 @@
 ---
-title: ローイングのエルゴの使い方｜ボート部の初心者向けフォームと設定
-description: 大学ボート部の新入部員向けに、ローイングマシン（エルゴメーター）の基本フォーム、ダンパーとドラッグファクターの考え方、ストロークレートとペース表示の読み方、2000mテスト前の準備、腰痛予防の注意点をConcept2公式情報などから整理します。
+title: ローイングのエルゴの使い方｜ボート部の初心者向け足の位置・フォーム・ダンパー設定
+description: 大学ボート部の新入部員向けに、ローイングマシン（エルゴメーター）に乗る前の足の位置と握り方、基本フォーム、ダンパーとドラッグファクターの考え方、ストロークレートとペース表示の読み方、2000mテスト前の準備、腰痛予防の注意点をConcept2公式情報などから整理します。
 category: 練習
 date: 2026-10-19
 cta: sponsor
@@ -10,11 +10,31 @@ cta: sponsor
 
 大学ボート部に入ると、水上に出る前の時期や悪天候の日に、エルゴメーター（ローイングマシン）に向かう時間が多くなります。エルゴは水上の艇をそのまま再現するものではなく、漕ぐ動作を陸上で反復し、体力を測るための機器です。最初の目標は「速く漕ぐこと」よりも、「脚・体幹・腕を決まった順番で使う動きを身につけること」に置くほうが、後の伸びにつながりやすいと考えられます。
 
-この記事は、大学ボート部（ローイング）に入ったばかりの方や入部を検討している方に向けて、エルゴの基本を整理したものです。公営競技のボートレースとは別の競技の話です。数値や操作は主にメーカーのConcept2の公開情報を参照しています。部ごとに機種や指導方針が異なるため、実際の設定は、コーチや先輩の指示を優先してください。
+この記事は、大学ボート部（ローイング）に入ったばかりの方や入部を検討している方に向けて、エルゴの基本を整理したものです。公営競技のボートレースとは別の競技の話です。数値や操作は主にメーカーのConcept2の公開情報を参照しています。部ごとに機種や指導方針が異なるため、実際の設定は、コーチや先輩の指示を優先してください。専門用語が分からないときは[大学ボート部の用語集](../daigaku-boat-bu-yougoshu/index.html)、入部直後の流れは[新入生は初日に何をする？](../daigaku-boat-bu-shinnyusei-shonichi-renshu-menu/index.html)もあわせてどうぞ。
+
+## 漕ぐ前の準備｜足の位置・靴・ハンドルの握り方
+
+エルゴの使い方は、座ってすぐに漕ぎ出すのではなく、足の固定から始まります。ここが合っていないと、正しいフォームを覚えにくくなります。以下は主にConcept2の公開情報に基づく内容です。
+
+### 足の位置（フットストレッチャー）を合わせる
+
+Concept2の解説では、足を置く台（フレックスフット）の高さを自分に合わせ、ストラップが足の幅の最も広い部分（母指球のあたり）にかかる状態が目安とされています。キャッチの姿勢ですねが垂直になるのが理想で、足の位置が高すぎるとキャッチで前に届きにくくなり、低すぎると脚を縮めすぎてすねが垂直を越えやすくなる、と説明されています（出典: [Concept2「Find Your Optimal Foot Position on the RowErg」](https://concept2.com.au/blog/find-your-optimal-foot-position-on-the-rowerg)）。
+
+- 足が大きい人・背が高い人は低め、足が小さい人・背が低い人は高めが目安です
+- キャッチで十分に脚を縮められないときは1段下げ、縮めすぎるときは1段上げて試します
+- 同じ解説では、正解は1つではなく、実際に漕いで確かめながら合わせるものとされています
+
+### 靴は底が薄く平らなものが向いています
+
+同じ解説では、底が薄く平らな靴が勧められ、裸足や靴下でも使えるとされています。かかとの厚いランニングシューズは足の角度が変わり、脚で押す力が伝わりにくくなる場合があります。部で指定がある場合はそれに従ってください。
+
+### ハンドルは軽く握り、まっすぐ引く
+
+Concept2の技術解説では、手首は平らに保ち、肩を低くして握りをリラックスさせること、ハンドルはフライホイールに向かってまっすぐ動かすことが示されています。フィニッシュではハンドルを肋骨の下あたりに軽く保ちます（出典: Concept2「Rowing Technique」後掲）。強く握り込むと前腕や肩が先に疲れやすくなります。また同じ解説では、基本の動きに慣れるまでは強く引きすぎないよう勧めています。
 
 ## 1ストロークの流れ｜キャッチ・ドライブ・フィニッシュ・リカバリー
 
-エルゴの1回の動作は、力を出す「ドライブ」と、次の準備をする「リカバリー」で構成されます。Concept2の技術解説では、ドライブは仕事をする局面、リカバリーは休みながら次の準備をする局面と整理されています（出典: [Concept2「Rowing Technique」](https://concept2.com.au/training/rowing-technique)）。
+エルゴの1回の動作は、力を出す「ドライブ」と、次の準備をする「リカバリー」で構成されます。Concept2の技術解説では、ドライブは仕事をする局面、リカバリーは休みながら次の準備をする局面と整理されています（出典: [Concept2「Rowing Technique」](https://concept2.com.au/training/rowing-technique)）。水上の艇での漕ぎ方とあわせて確認したい場合は、[ボート部の漕ぎ方の基本](../boat-bukatsu-kogikata-kihon-form/index.html)で整理しています。
 
 ### キャッチ（漕ぎ始めの姿勢）
 
@@ -73,6 +93,8 @@ PM5では、メインメニューから「Select Workout」「New Workout」「S
 - ダンパー（ドラッグファクター）は部の基準に合わせる
 - 前日の睡眠と食事を確保する（[大学ボート部の食事メニュー](../boat-bukatsu-shokuji-menu/index.html)も参考になります）
 
+目標ペースの決め方や500mごとの配分は、[エルゴ2000mテストのペース配分](../boat-bukatsu-ergo-2000m-pace-haibun/index.html)で詳しく整理しています。
+
 ## 初心者に多いミスと見直しの視点
 
 | よくあるミス | 起こりやすい影響 | 見直しの視点 |
@@ -100,10 +122,29 @@ PM5では、メインメニューから「Select Workout」「New Workout」「S
 
 エルゴの練習を続けると、自分の部が他大学と比べてどのあたりなのか気になってくる時期があります。ローイングマニアでは、インカレの結果を年度別・種目別にまとめています。[年度別結果一覧](../../years/index.html)、直近の[2025年度の結果](../../years/2025/index.html)、種目別では[男子シングルスカルの歴代優勝校](../../events/m1x/index.html)、各大学の戦績は[大学一覧](../../universities/index.html)から確認できます。
 
-道具の費用は[大学ボート部の用具にかかる費用](../boat-bukatsu-yougu-hiyou/index.html)、入部前の方は[体験入部ガイド](../boat-bukatsu-taiken-nyubu-guide/index.html)と[練習量はきつい？](../boat-bukatsu-kitsui-renshuryou/index.html)もあわせてどうぞ。
+自宅練習用にエルゴの購入を考えている方は[ボート部のエルゴの選び方](../rowing-ergo-erabikata-bukatsu-jibun-yo/index.html)、道具の費用は[大学ボート部の用具にかかる費用](../boat-bukatsu-yougu-hiyou/index.html)、入部前の方は[体験入部ガイド](../boat-bukatsu-taiken-nyubu-guide/index.html)と[練習量はきつい？](../boat-bukatsu-kitsui-renshuryou/index.html)もあわせてどうぞ。
+
+## よくある質問
+
+### エルゴのダンパーは初心者だと何に合わせればよいですか
+
+Concept2は、ダンパーの最適な設定は目的と好みによって変わり、数字が高いほど良いわけではないとしています（出典: [Concept2「What Damper Setting Should I Use?」](https://www.concept2.com/node/10602)）。部で基準のドラッグファクターが決まっていればそれに合わせ、決まっていなければフォームを保てる設定から始めるのが無難です。
+
+### 足のストラップはどこにかければよいですか
+
+Concept2の解説では、足の幅の最も広い部分（母指球のあたり）にストラップがかかる位置が目安とされています。キャッチですねが垂直に近くなるよう、足台の高さもあわせて調整します。
+
+### 初めての日はどのくらい強く漕げばよいですか
+
+Concept2の技術解説では、基本の動きに慣れるまでは強く引きすぎないよう勧めています。具体的な時間や強度は部の練習メニューで決まっていることが多いため、コーチや先輩の指示に従ってください。
+
+### エルゴの記録と水上のタイムは比べられますか
+
+別の指標として考えるのが適切です。水上のタイムは艇種や風・水の条件で変わるため、エルゴのペースから単純に換算することはできません。
 
 ## まとめ
 
+- 漕ぐ前に、足台の高さとストラップの位置を合わせ、ハンドルは軽く握ります
 - 1ストロークは4局面で、ドライブは「脚・体・腕」、リカバリーはその逆順です
 - ダンパーは抵抗の強さではなく空気量の調整です。ドラッグファクターの基準を部に確認しましょう
 - ストロークレートとペースはセットで見ます。エルゴと水上のタイムは別の指標です
@@ -114,6 +155,8 @@ PM5では、メインメニューから「Select Workout」「New Workout」「S
 - Concept2「Rowing Technique」 [https://concept2.com.au/training/rowing-technique](https://concept2.com.au/training/rowing-technique)
 - Concept2「Understanding rowing technique: the recovery sequence」 [https://www.concept2.co.nz/Blog/x_post/Understanding-rowing-technique-the-recovery-sequence-00059.html](https://www.concept2.co.nz/Blog/x_post/Understanding-rowing-technique-the-recovery-sequence-00059.html)
 - Concept2「The Damper and Drag of Olympians」 [https://www.concept2.com/blog/the-damper-and-drag-of-olympians](https://www.concept2.com/blog/the-damper-and-drag-of-olympians)
+- Concept2「Find Your Optimal Foot Position on the RowErg」 [https://concept2.com.au/blog/find-your-optimal-foot-position-on-the-rowerg](https://concept2.com.au/blog/find-your-optimal-foot-position-on-the-rowerg)
+- Concept2「What Damper Setting Should I Use?」 [https://www.concept2.com/node/10602](https://www.concept2.com/node/10602)
 - Concept2「How To Use Your PM5」 [https://www.concept2.com/service/monitors/pm5/how-to-use](https://www.concept2.com/service/monitors/pm5/how-to-use)
 - Rowing Australia「What your erg screen is actually telling you」 [https://indoor.rowingaustralia.com.au/insights/what-your-erg-screen-is-actually-telling-you](https://indoor.rowingaustralia.com.au/insights/what-your-erg-screen-is-actually-telling-you)
 - World Rowing「Why race 2000m」 [https://worldrowing.com/news/why-race-2000m-the-history-behind-the-distance](https://worldrowing.com/news/why-race-2000m-the-history-behind-the-distance)
