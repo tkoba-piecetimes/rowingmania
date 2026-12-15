@@ -341,6 +341,7 @@ def page(rel, title, body, meta, *, path="", desc="", extra_head="", og_type="we
     <p>大会データ出典: {src_html}
     （情報更新日: {escape(meta['fetched_at'][:10])}）</p>
     <p>{SITE_NAME}は全日本大学ローイング選手権（インカレ）の記録アーカイブサイトです。掲載の着順・タイムは出典元の公表データを編集部で整形したものです。個人の氏名・身長・体重等は掲載していません。確定情報は日本ローイング協会公式サイトをご確認ください。</p>
+    <p>運営：株式会社PieceTimes</p>
   </div>
 </footer>
 {sticky}{CTA_VIEW_SCRIPT}
