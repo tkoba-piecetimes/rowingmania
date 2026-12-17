@@ -693,12 +693,27 @@ def shukatsu_cta_band(position="shukatsu_cta_band"):
     2026-11-15決定: 記事末尾とチームページ末尾の帯は就活相談の登録
     """
     heading = "部活を続けながら、就活も進めたい方へ"
-    sub = "体育会の学生のための就活相談です。無料で、メールアドレス・学年・所属の入力だけで始められます。"
+    sub = "体育会の学生のための就活相談です。45分のオンラインで、無料で相談できます。"
     return (f'<section class="shukatsu-cta-band" data-cta="cv_shukatsu_click" data-position="{position}">'
             '<span class="pr-tag pr-tag-light">PR</span>'
             f'<p class="shukatsu-cta-band-text"><strong>{escape(heading)}</strong><br>{escape(sub)}</p>'
             f'<a class="cta" href="{escape(SHUKATSU_BAND_URL)}" rel="noopener" '
             + _gtag_onclick("cv_shukatsu_click", position) + '>無料で就活相談を始める →</a></section>')
+
+
+SHUKATSU_BANNER_URL = "https://shukatsu.tunakare.jp/register?utm_source=rowingmania&utm_medium=banner&utm_campaign=shukatsu_banner"
+SHUKATSU_BANNER_ALT = "PR ツナカレ就活　体育会・部活・学生団体の学生へ　部活も、就活も、あきらめない。45分・オンライン・日時を選んで予約　無料で就活相談する"
+
+
+def shukatsu_banner(rel):
+    """記事末尾の就活相談の画像バナー（PR）。rel はそのページから見たサイトの根元への相対パス。
+    チームページの帯は shukatsu_cta_band("shukatsu_cta_band_team") のまま。"""
+    return ('<aside class="shukatsu-banner" data-cta="cv_shukatsu_click" data-position="shukatsu_banner" aria-label="PR 就活相談のご案内">'
+            f'<a href="{escape(SHUKATSU_BANNER_URL)}" rel="noopener" '
+            + _gtag_onclick("cv_shukatsu_click", "shukatsu_banner") + '>'
+            f'<picture><source media="(max-width: 600px)" srcset="{rel}assets/shukatsu-banner-sp.webp" width="1080" height="720">'
+            f'<img src="{rel}assets/shukatsu-banner-pc.webp" width="1440" height="360" alt="{escape(SHUKATSU_BANNER_ALT)}" loading="lazy" decoding="async">'
+            '</picture></a></aside>')
 
 
 def gakuchika_data_band(kind):
@@ -760,7 +775,7 @@ def build_articles(articles, meta):
         if 'class="term"' in art_html:
             body += TERM_TIP_SCRIPT
         body += build_article_cta_band(a)
-        body += shukatsu_cta_band()
+        body += shukatsu_banner(rel)
         body += f'<section><h2>あわせて読む</h2><ul>{related_html}</ul></section>'
         jsonld = postprocess.article_jsonld(
             a, site_name=SITE_NAME, site_url=SITE_BASE, canonical=f'{SITE_BASE}articles/{a["slug"]}/',
@@ -1475,6 +1490,12 @@ table.detail td { white-space:normal; }
 .shukatsu-cta-band { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem;
   background:var(--navy); border-radius:12px; padding:1.1rem 1.3rem; margin-top:1.6rem; }
 .shukatsu-cta-band-text { margin:0; font-size:.85rem; flex:1 1 220px; color:#fff; }
+.shukatsu-banner{max-width:720px;margin:1.6rem auto 0}
+.shukatsu-banner a{display:block;border-radius:8px}
+.shukatsu-banner a:focus-visible{outline:3px solid #0a7f4f;outline-offset:3px}
+.shukatsu-banner img{display:block;width:100%;height:auto;border-radius:8px}
+.shukatsu-banner a:hover img{opacity:.92}
+@media (max-width:600px){.shukatsu-banner{max-width:none}}
 .pr-tag-light { background:var(--accent); color:var(--navy); }
 .data-cta-band { padding:.8rem 1.1rem; margin:1.4rem 0 0; }
 .data-cta-band .cta { max-width:100%; }
