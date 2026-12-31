@@ -23,7 +23,28 @@ cta: sponsor
 
 この調査は発表から年数が経っており、対象も9チームに限られます。すべての大学ボート部に同じ割合が当てはまるとは言えませんが、腰・肋骨・膝が悩みとして上位に来やすい傾向は、次に紹介する海外の文献とも重なります。
 
+### 痛みが出やすいのは「量が急に増える時期」
+
+米国の医療機関 Mass General Brigham の解説「Rowing Injuries: Prevention, Treatment, and Rehabilitation」では、ローイング選手の怪我はほぼすべてが使いすぎによるもので、競技レベルの漕手ではオフシーズンに起こりやすいとされています。同ページは、怪我の約50%が水上ではなく陸上で起きていること、エルゴでは背骨が前に曲がった姿勢になりやすく腰痛につながる場合があることにも触れ、練習の頻度・強度・量を急に増やさないことを予防策に挙げています。
+
+大学ボート部では、冬のエルゴ・陸トレ中心の時期や、春以降に乗艇量が増える時期、合宿の時期が「量が変わるタイミング」にあたります。冬の練習の組み立ては[冬季トレーニングの組み立て方](../boat-bukatsu-winter-training/index.html)で整理しています。
+
 ## 部位別に見るボート部の主な怪我
+
+### 部位別の一覧表
+
+まず全体像を一覧にまとめます。症状名は文献で紹介されているもので、当てはまるかどうかの判断は医師の診察が前提です。
+
+| 部位 | 文献で紹介されている主な症状 | 特徴の例 | 詳しい記事 |
+| --- | --- | --- | --- |
+| 腰背部 | 腰痛、椎間板の膨隆・ヘルニア、腰椎分離症 | 国内調査・海外文献ともにもっとも多い部位 | [腰痛予防](../boat-bukatsu-youtsuu-yobou-stretch/index.html) |
+| 肋骨 | 肋骨の疲労骨折 | 呼吸や咳で痛むことがある。復帰に約6〜8週間を要した症例が多いとの報告 | [肋骨疲労骨折の予防](../boat-bukatsu-rokkotsu-hiroukossetsu-yobou/index.html) |
+| 膝 | 膝蓋大腿部痛、膝蓋腱の炎症、腸脛靭帯の摩擦による痛み | 深く膝を曲げる姿勢やクロストレーニングが関わる場合がある | 本記事の「膝」の項 |
+| 肩 | インピンジメント、不安定感 | スイープ種目の左右差が関わる場合がある | [スカルとスイープの違い](../scull-sweep-chigai-daigaku-boat/index.html) |
+| 前腕・手首 | 腱鞘炎、インターセクション症候群（ローワーズ・リスト）、上腕骨外側上顆炎 | グリップや握りすぎ、フェザリング動作が関わる場合がある | 本記事の「前腕・手首」の項 |
+| 手のひら | マメ・水ぶくれ | 共用のオールのハンドルを清潔に保つ | [マメ対策](../boat-bukatsu-mame-taisaku/index.html) |
+
+以下、部位ごとに詳しく見ていきます。
 
 ### 腰背部｜もっとも多い部位
 
@@ -66,6 +87,13 @@ sportsmed.org の記事では、膝のお皿まわりの痛み（膝蓋大腿部
 - 押すと一点が強く痛む
 - しびれや力の入りにくさがある
 - 痛みをかばって、フォームが普段と変わっている
+- 夜間に痛む、深呼吸や咳で痛む
+- 座る・歩く・階段の上り下りなど、競技以外の日常動作に支障が出ている
+- 休んで少しずつ練習を再開すると、また同じ痛みが戻ってくる
+
+最後の3項目は、Mass General Brigham の解説で受診を勧める目安として挙げられているものです。同ページでは、夜間の痛みや深呼吸・咳での痛みは医療機関での対応が必要とされています。相談先としては、整形外科やスポーツ整形外科のほか、大学の保健管理センターも窓口になります。
+
+疲労骨折については、MSDマニュアル家庭版（足の疲労骨折の解説）に、発生から約2〜3週間が経つまではX線検査で正常に見える場合があると書かれています。最初の検査で「異常なし」と言われても痛みが続く場合は、そのまま我慢せず再度相談してください。また、Mass General Brigham の解説は、肋骨の怪我では一部の消炎鎮痛薬が骨の治癒を遅らせる可能性を示す報告があるとしています。痛み止めを自己判断で使い続けず、医師や薬剤師に相談しましょう。
 
 sportsmed.org の記事では、ローイングの怪我の多くは手術をせずに管理でき、完全な安静よりも、練習量や内容を調整しながら続けるほうが、体力の低下による再発リスクを抑えられるという考え方が紹介されています。ただし、どこまで続けてよいかは症状によって異なります。肋骨の疲労骨折のように休養が必要な怪我もあるため、判断は医師の診断を前提にしてください。
 
@@ -76,6 +104,7 @@ sportsmed.org の記事では、ローイングの怪我の多くは手術をせ
 - **練習量の急な変化を避ける**：合宿や大会前に乗艇時間やエルゴの本数を一気に増やしていないか。合宿の流れは[ボート部の合宿は何をする？](../boat-bukatsu-gasshuku-naiyo/index.html)、オフシーズンは[冬季トレーニングの組み立て方](../boat-bukatsu-winter-training/index.html)が参考になります。
 - **陸トレとエルゴを見直す**：[筋トレメニューの考え方](../boat-bukatsu-kintore-menu/index.html)、[エルゴの使い方](../rowing-ergo-tsukaikata-shoshinsha-guide/index.html)で扱っています。
 - **休養・睡眠・食事を計画に含める**：[睡眠とパフォーマンス](../boat-bukatsu-suimin-performance/index.html)、[食事メニュー](../boat-bukatsu-shokuji-menu/index.html)も合わせてどうぞ。
+- **水上の事故と暑さにも備える**：使いすぎ以外に、転覆・落水や夏の熱中症も部として備えたいリスクです。[ボート部の水上安全](../boat-bukatsu-suijo-anzen-tenpuku-taisho/index.html)、[ボート部の熱中症対策](../boat-bukatsu-necchusho-taisaku/index.html)で整理しています。
 - **痛みを申告しやすい雰囲気をつくる**：「我慢して漕ぐ」ことを美徳にしないルールを、主将・コーチ・マネージャーで共有しておくと、離脱の長期化を防ぎやすくなります。
 
 日本ローイング協会（JARA）の医科学委員会は「ローイング競技におけるメディカルチェックについて」という資料を公開しています。顧問・コーチや大学の保健管理センターと連携できる体制を、あらかじめ確認しておきましょう。
@@ -92,6 +121,8 @@ sportsmed.org の記事では、ローイングの怪我の多くは手術をせ
 
 - [大学生ボート選手における障害の実態調査と関連因子の検討（J-STAGE）](https://www.jstage.jst.go.jp/article/cjpt/2012/0/2012_48101037/_article/-char/ja/)
 - [Common Rowing Injuries（sportsmed.org, 2024年夏号）](https://www.sportsmed.org/membership/sports-medicine-update/summer-2024/injuries-in-rowing)
+- [Rowing Injuries: Prevention, Treatment, and Rehabilitation（Mass General Brigham）](https://www.massgeneralbrigham.org/en/health-wellness/treatment-options-for-rowing-injuries)。掲載日はページ上に表示なし。
+- [足の疲労骨折（MSDマニュアル家庭版）](https://www.msdmanuals.com/ja-jp/home/25-%E5%A4%96%E5%82%B7%E3%81%A8%E4%B8%AD%E6%AF%92/%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E5%A4%96%E5%82%B7/%E8%B6%B3%E3%81%AE%E7%96%B2%E5%8A%B4%E9%AA%A8%E6%8A%98)
 - [Rumball ほか, Rowing Injuries, Sports Medicine 2005（Semantic Scholar）](https://www.semanticscholar.org/paper/Rowing-Injuries-Rumball-Lebrun/8242081137bf19361e51fad48b0fbcbd3a301278)
 - [Rib stress fractures in rowers（PMC4535362）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4535362/)
 - [Prevalence of low back pain among elite Australian senior rowers（PMC4535305）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4535305/)
