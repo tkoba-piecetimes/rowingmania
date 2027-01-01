@@ -22,7 +22,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from common import NotFound, fetch
+from common import NotFound, fetch, report_failure
 from university_slugs import slug_for
 
 BASE = "https://www.jara.or.jp/race"
@@ -158,7 +158,20 @@ def parse_event_page(html: str, year: int) -> tuple[str | None, list[dict]]:
     return event_name, races
 
 
-def fetch_year(year: int) -> dict | None:
+def shrink_reason(old: dict, new: dict | None) -> str | None:
+    """種目・レース・タイムのある結果のどれかが前回の半分未満なら理由を返す（年度ごとのファイル同士を比べる）。"""
+    def counts(d):
+        events = (d or {}).get("events", {}).values()
+        races = [r for ev in events for r in ev["races"]]
+        return len(events), len(races), sum(1 for r in races for x in r["results"] if x.get("time"))
+
+    for label, before, after in zip(("種目", "レース", "タイムのある結果"), counts(old), counts(new)):
+        if after * 2 < before:
+            return f"{label}が{before}件から{after}件に減りました"
+    return None
+
+
+def fetch_year(year: int, errors: list[str]) -> dict | None:
     events = {}
     tournament_name = None
     edition = None
@@ -170,6 +183,7 @@ def fetch_year(year: int) -> dict | None:
             continue
         except Exception as e:
             print(f"  [warn] {year}/{code}: 取得失敗（{e}）", file=sys.stderr)
+            errors.append(f"{year}/{code}: 取得失敗（{e}）")
             continue
         if tournament_name is None:
             tm = TITLE_RE.search(html)
@@ -199,7 +213,7 @@ def fetch_year(year: int) -> dict | None:
     }
 
 
-def main() -> None:
+def main() -> int:
     ap = argparse.ArgumentParser(description="jara.or.jp 全日本大学ローイング選手権データ取得")
     ap.add_argument("--start", type=int, default=2000)
     ap.add_argument("--end", type=int, default=date.today().year)
@@ -216,6 +230,7 @@ def main() -> None:
     empty = 0
     total_races = 0
     total_crews = set()
+    failures: list[str] = []
     for year in range(args.start, args.end + 1):
         out_path = DATA_DIR / f"{year}.json"
         if out_path.exists() and not args.force and year not in refresh_years:
@@ -223,7 +238,14 @@ def main() -> None:
             print(f"{year}: キャッシュ済みのためスキップ")
             continue
         print(f"=== {year}年度 ===")
-        data = fetch_year(year)
+        errors: list[str] = []
+        data = fetch_year(year, errors)
+        # 取得の失敗があった年度と、前回より大きく減った年度は書き換えない（次の実行でやり直す）
+        old = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
+        reason = shrink_reason(old, data)
+        if errors or reason:
+            failures += errors + ([f"{year}: {reason}"] if reason else [])
+            continue
         if data is None:
             empty += 1
             print(f"{year}: 大会データなし（未開催 or 未公開）")
@@ -240,7 +262,10 @@ def main() -> None:
 
     print(f"\ndone: 取得{ok}年度 / スキップ{skipped}年度 / データなし{empty}年度 "
           f"/ 新規取得レース{total_races}件 / 新規取得中の大学延べ{len(total_crews)}校")
+    if failures:
+        report_failure("ローイングの取り込み失敗", "前回の内容を残します: " + " / ".join(failures))
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

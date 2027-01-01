@@ -36,6 +36,9 @@ jobs:
       - name: Fetch rowing data (jara.or.jp)
         # 過去年度はキャッシュ済みならスキップ、当年度・前年度のみ毎回再取得する
         # （fetch_rowing.py のデフォルト挙動）。新年度の大会が公開されるとここで検知される。
+        # 取り込みは失敗しても前回の内容で生成・公開まで進め、最後の手順でジョブを失敗にする
+        id: fetch
+        continue-on-error: true
         run: python pipeline/fetch_rowing.py
       - name: Generate articles (大学の軌跡シリーズ)
         # 出場レース数10以上の大学を対象に、大学別インカレ全記録まとめ記事を
@@ -117,3 +120,8 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: ${{ steps.artifact.outputs.name }}
+      - name: Fail the job if a fetch failed
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "取り込みに失敗しました（サイトは公開済み。失敗した分は前回の内容）。Fetch rowing data のログを確認してください。"
+          exit 1
