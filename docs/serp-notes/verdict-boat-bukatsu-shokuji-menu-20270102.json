@@ -1,0 +1,16 @@
+{
+  "id": "cmw8ob8jh00cvjq08iuvmrex0",
+  "slug": "boat-bukatsu-shokuji-menu",
+  "factors": [
+    {"factor": "検索意図の一致", "layer": "article", "finding": "上位は競技横断の栄養コラムと大学部活ブログ。自記事の解説型（JARA資料ベース）と意図は一致", "action": "型は維持。変更なし"},
+    {"factor": "タイトル・スニペット（CTR）", "layer": "article", "finding": "CTR約18%で同帯平均9.8%を大きく上回る", "action": "タイトル・descriptionは変更しない"},
+    {"factor": "網羅性・情報量", "layer": "article", "finding": "「食事メニュー」という検索語に対し、具体的な1日の組み立て例がなかった", "action": "基本の形を1日に当てはめた例の表を追加（編集部の一例・量や栄養価は示さないと明記）"},
+    {"factor": "独自性（一次情報・E-E-A-T）", "layer": "media", "finding": "一次情報バンク（docs/primary-sources）が本リポにない。管理栄養士の監修や部員の食事の声を出典付きで使えない", "action": "媒体戦略: スポーツ栄養の専門家による監修・部の食事の取材の整備"},
+    {"factor": "構成・読みやすさ", "layer": "article", "finding": "見出し・表・まとめの構成で大きな問題なし", "action": "変更なし（追加した表で一覧性を補強）"},
+    {"factor": "内部リンク・トピック構造", "layer": "article", "finding": "1日のスケジュール・軽量級記事への発リンクがなかった", "action": "追加した節から boat-bukatsu-ichinichi-schedule・boat-bukatsu-keiryokyu-genryo へリンク"},
+    {"factor": "ドメイン評価・被リンク", "layer": "media", "finding": "3.9位まで上がっておりドメイン起因の差は小さい。大手の栄養コラムは上位に残る", "action": "媒体戦略: 大学・JARA関連からの被リンク獲得"},
+    {"factor": "技術・表示", "layer": "media", "finding": "記事側で直す技術要因は確認されず", "action": "対応なし（サイト共通の構造化データ・速度は媒体側で継続確認）"},
+    {"factor": "CV（事業価値）", "layer": "media", "finding": "cta=sponsor。新入部員・保護者向けの記事でCTAとの相性は未確認。CVデータは未確認", "action": "媒体戦略: 入部検討者向け記事のCTA種別の見直しをバックログ化"}
+  ],
+  "summary": "CTRは同帯平均を大きく上回り、ほぼ良好。軽微改善として「食事メニュー」に対する1日の組み立て例の表と内部リンク2本を追加した。タイトル・descriptionは維持。"
+}
